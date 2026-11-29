@@ -27,11 +27,11 @@ const CountBar = () => {
 
   return (
     <div className="sm:p-10 lg:p-0 mt-15" ref={ref}>
-      <div className="bg-red-950/20  text-white py-15 px-20 rounded-xl shadow-lg">
+      <div className="bg-red-50 dark:bg-red-950/20 border border-red-200/70 dark:border-transparent text-gray-900 dark:text-white py-15 px-20 rounded-xl shadow-lg transition-colors">
         <div className="max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 text-center items-center">
           {stats.map((stat, index) => (
             <div key={index}>
-              <h3 className="text-4xl font-bold text-white">
+              <h3 className="text-4xl font-bold text-gray-900 dark:text-white">
                 {inView ? (
                   <AnimatedNumbers
                     animateToNumber={stat.number}
@@ -45,7 +45,7 @@ const CountBar = () => {
                 )}
                 {stat.suffix}
               </h3>
-              <p className="mt-2 text-gray-300">{stat.label}</p>
+              <p className="mt-2 text-gray-700 dark:text-gray-300">{stat.label}</p>
             </div>
           ))}
         </div>

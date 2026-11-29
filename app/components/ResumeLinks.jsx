@@ -24,7 +24,7 @@ const ResumeLinks = () => {
     <div className="flex gap-4">
       <Link
         href={'/#contact'}
-        className="px-6 py-2 bg-red-600 text-white hover:bg-black hover:border rounded-full transition"
+        className="px-6 py-2 bg-red-600 text-white hover:bg-gray-900 dark:hover:bg-black border border-transparent hover:border-gray-900 dark:hover:border-white rounded-full transition"
       >
         Hire me
       </Link>
@@ -32,7 +32,7 @@ const ResumeLinks = () => {
         href={resumearr?.downloadLink || '#'}
         target="_blank"
         rel="noopener noreferrer"
-        className="px-6 py-2 border border-red-600 hover:bg-red-600 hover:text-white rounded-full transition"
+        className="px-6 py-2 border border-red-600 text-gray-900 dark:text-white hover:bg-red-600 hover:text-white rounded-full transition"
       >
         Download CV
       </Link>

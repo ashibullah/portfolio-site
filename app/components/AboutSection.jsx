@@ -19,11 +19,11 @@ const AboutSection = () => {
 
                 {/* Text */}
                 <div className="w-full lg:w-1/2 text-center lg:text-left">
-                    <h1 className="font-bold text-4xl md:text-5xl lg:text-6xl mb-4">
+                    <h1 className="font-bold text-4xl md:text-5xl lg:text-6xl mb-4 text-gray-900 dark:text-white">
                         About Me
                     </h1>
 
-                    <p className="text-gray-300 text-base md:text-md leading-relaxed">
+                    <p className="text-gray-700 dark:text-gray-300 text-base md:text-md leading-relaxed">
                         I’m a self-taught full-stack developer who works with JavaScript, React, Next.js, Node.js, and MongoDB. I build clean and easy-to-use web applications, use my Machine Learning and design knowledge, and can quickly learn new technologies to create useful products.
                     </p>
                     <div className='flex gap-4 mt-5 '>

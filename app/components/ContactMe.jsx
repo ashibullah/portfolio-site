@@ -3,8 +3,10 @@ import Image from "next/image";
 import { useForm } from "react-hook-form";
 import contactImage from '@/public/images/contactme.png';
 import { toast, ToastContainer, Zoom } from "react-toastify";
+import { useTheme } from "./ThemeProvider";
 
 export default function ContactMe() {
+    const { theme } = useTheme();
     const {
         register,
         handleSubmit,
@@ -30,7 +32,7 @@ export default function ContactMe() {
                     pauseOnHover: true,
                     draggable: true,
                     progress: undefined,
-                    theme: "dark",
+                    theme: theme === "dark" ? "dark" : "light",
                     transition: Zoom,
                 });
                 reset(); // clear form
@@ -43,7 +45,7 @@ export default function ContactMe() {
                     pauseOnHover: true,
                     draggable: true,
                     progress: undefined,
-                    theme: "dark",
+                    theme: theme === "dark" ? "dark" : "light",
                     transition: Zoom,
                 });
             }
@@ -68,25 +70,25 @@ export default function ContactMe() {
             </div>
 
             {/* Form Section */}
-            <div className="md:col-span-2 mt-6 md:mt-0 p-6 bg-gray-950 rounded-2xl shadow-xl text-white">
+            <div className="md:col-span-2 mt-6 md:mt-0 p-6 bg-gray-100 dark:bg-gray-950 border border-gray-200 dark:border-transparent rounded-2xl shadow-xl text-gray-900 dark:text-white transition-colors">
                 <h2 className="text-4xl font-semibold mb-6">Contact Me</h2>
 
                 <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
 
                     {/* Name */}
                     <div>
-                        <label className="block mb-1">Your Name</label>
+                        <label className="block mb-1 text-gray-800 dark:text-gray-200">Your Name</label>
                         <input
                             type="text"
                             {...register("name", { required: "Name is required" })}
-                            className="w-full p-2 rounded bg-gray-800 border border-gray-700 focus:outline-none"
+                            className="w-full p-2 rounded bg-white dark:bg-gray-800 text-gray-900 dark:text-white border border-gray-300 dark:border-gray-700 focus:outline-none focus:border-red-600"
                         />
                         {errors.name && <p className="text-red-500 text-sm">{errors.name.message}</p>}
                     </div>
 
                     {/* Email */}
                     <div>
-                        <label className="block mb-1">Email</label>
+                        <label className="block mb-1 text-gray-800 dark:text-gray-200">Email</label>
                         <input
                             type="email"
                             {...register("email", {
@@ -96,18 +98,18 @@ export default function ContactMe() {
                                     message: "Enter a valid email",
                                 },
                             })}
-                            className="w-full p-2 rounded bg-gray-800 border border-gray-700 focus:outline-none"
+                            className="w-full p-2 rounded bg-white dark:bg-gray-800 text-gray-900 dark:text-white border border-gray-300 dark:border-gray-700 focus:outline-none focus:border-red-600"
                         />
                         {errors.email && <p className="text-red-500 text-sm">{errors.email.message}</p>}
                     </div>
 
                     {/* Message */}
                     <div>
-                        <label className="block mb-1">Message</label>
+                        <label className="block mb-1 text-gray-800 dark:text-gray-200">Message</label>
                         <textarea
                             rows="4"
                             {...register("message", { required: "Message is required" })}
-                            className="w-full p-2 rounded bg-gray-800 border border-gray-700 focus:outline-none"
+                            className="w-full p-2 rounded bg-white dark:bg-gray-800 text-gray-900 dark:text-white border border-gray-300 dark:border-gray-700 focus:outline-none focus:border-red-600"
                         ></textarea>
                         {errors.message && <p className="text-red-500 text-sm">{errors.message.message}</p>}
                     </div>
@@ -115,13 +117,13 @@ export default function ContactMe() {
                     {/* Submit */}
                     <button
                         type="submit"
-                        className="mt-3 md:w-sm sm:w-full p-2 bg-red-600 hover:bg-red-700  rounded-xl text-white font-semibold" disabled={isSubmitting}
+                        className="mt-3 md:w-sm sm:w-full p-2 bg-red-600 hover:bg-red-700 rounded-xl text-white font-semibold cursor-pointer" disabled={isSubmitting}
                     >
                         {isSubmitting ? 'Sending...' : 'Send Message'}
                     </button>
                 </form>
             </div>
-            <ToastContainer />
+            <ToastContainer theme={theme === "dark" ? "dark" : "light"} />
         </div>
     );
 }

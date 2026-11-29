@@ -33,13 +33,15 @@ const AboutTabs = ({ apiUrl }) => {
     <div className="mt-5">
 
       {/* ================= TAB BUTTONS WITH UNDERLINE ANIMATION ================= */}
-      <div className="flex gap-6 mb-6 relative border-b border-gray-700 pb-2">
+      <div className="flex gap-6 mb-6 relative border-b border-gray-300 dark:border-gray-700 pb-2">
         {tabs.map((tab) => (
           <motion.button
             key={tab.slug}
             onClick={() => setActive(tab.slug)}
-            className={`relative pb-2 transition ${
-              active === tab.slug ? "text-red-500" : "text-gray-300"
+            className={`relative pb-2 transition cursor-pointer ${
+              active === tab.slug
+                ? "text-red-600 dark:text-red-500 font-medium"
+                : "text-gray-700 dark:text-gray-300 hover:text-red-600 dark:hover:text-red-400"
             }`}
             initial={false}
           >
@@ -71,13 +73,13 @@ const AboutTabs = ({ apiUrl }) => {
             contentArray.map((item, index) => (
               <span
                 key={index}
-                className="px-3 py-1 bg-gray-800 text-gray-200 rounded-full text-sm hover:bg-red-600 transition"
+                className="px-3 py-1 bg-gray-200 dark:bg-gray-800 text-gray-800 dark:text-gray-200 rounded-full text-sm hover:bg-red-600 hover:text-white transition"
               >
                 {item}
               </span>
             ))
           ) : (
-            <p className="text-gray-400">Loading...</p>
+            <p className="text-gray-600 dark:text-gray-400">Loading...</p>
           )}
         </motion.div>
       </AnimatePresence>

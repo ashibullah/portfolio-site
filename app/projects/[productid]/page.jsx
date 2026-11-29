@@ -35,8 +35,8 @@ const ProjectDetails = () => {
     fetchProject();
   }, [productid]);
 
-  if (loading) return <p className="text-center mt-10 text-gray-400">Loading project...</p>;
-  if (error || !project) return <p className="text-center mt-10 text-red-500">Project not found.</p>;
+  if (loading) return <p className="text-center mt-24 text-gray-600 dark:text-gray-400">Loading project...</p>;
+  if (error || !project) return <p className="text-center mt-24 text-red-600 dark:text-red-500">Project not found.</p>;
 
   return (
     <div className="p-6 sm:p-10 mx-auto max-w-6xl flex flex-col md:flex-row gap-8 items-start mt-20 mb-20">
@@ -53,9 +53,9 @@ const ProjectDetails = () => {
 
       {/* Project Details */}
       <div className="w-full md:w-1/2 flex flex-col justify-start">
-        <h1 className="text-2xl sm:text-3xl font-bold mb-4">{project.title}</h1>
-        <p className="text-gray-300 mb-4">{project.description}</p>
-        <p className="text-gray-500 capitalize">
+        <h1 className="text-2xl sm:text-3xl font-bold mb-4 text-gray-900 dark:text-white">{project.title}</h1>
+        <p className="text-gray-700 dark:text-gray-300 mb-4">{project.description}</p>
+        <p className="text-gray-600 dark:text-gray-400 capitalize">
           <strong>Category:</strong> {project.category}
         </p>
 
@@ -64,7 +64,7 @@ const ProjectDetails = () => {
             href={project.livelink}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-blue-200 hover:text-blue-400 mt-5 flex items-center gap-2"
+            className="text-blue-600 hover:text-blue-800 dark:text-blue-200 dark:hover:text-blue-400 mt-5 flex items-center gap-2"
           >
             <FaLink /> Live Link
           </Link>
@@ -75,7 +75,7 @@ const ProjectDetails = () => {
             href={project.repolink}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-blue-200 hover:text-blue-400 mt-2 flex items-center gap-2"
+            className="text-blue-600 hover:text-blue-800 dark:text-blue-200 dark:hover:text-blue-400 mt-2 flex items-center gap-2"
           >
             <FaGithub /> Repo Link
           </Link>
