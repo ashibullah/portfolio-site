@@ -15,7 +15,7 @@ export default function GitHubGraph() {
           alt="Ashib Ullah GitHub Contribution Chart"
           width={896}
           height={112}
-          className="w-full h-auto dark:invert"
+          className="w-full h-auto"
           unoptimized
         />
 

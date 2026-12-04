@@ -41,3 +41,45 @@ body {
   }
 }
 
+.admin-input {
+  width: 100%;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 0.5rem;
+  background: #000;
+  color: #fff;
+  padding: 0.75rem 1rem;
+  outline: none;
+}
+
+.admin-input::placeholder {
+  color: rgb(161 161 170);
+}
+
+.admin-input:focus {
+  border-color: rgb(255 255 255 / 0.4);
+}
+
+.admin-btn,
+.admin-tab {
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: #d4d4d8;
+  background: transparent;
+}
+
+.admin-btn:hover,
+.admin-tab:hover {
+  background: rgb(255 255 255 / 0.05);
+}
+
+.admin-btn.danger {
+  border-color: rgb(239 68 68 / 0.3);
+  color: #fca5a5;
+}
+
+.admin-tab.active {
+  background: #fff;
+  color: #000;
+}
