@@ -41,6 +41,73 @@ body {
   }
 }
 
+@keyframes admin-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes admin-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes admin-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.admin-page-enter {
+  animation: admin-enter 0.45s ease-out both;
+}
+
+.admin-login-card {
+  animation: admin-enter 0.45s ease-out both;
+}
+
+.admin-login-button {
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.admin-login-button:hover {
+  transform: translateY(-1px);
+}
+
+.admin-card {
+  animation: admin-card-enter 0.35s ease-out both;
+}
+
+.admin-modal {
+  animation: admin-pop 0.2s ease-out both;
+}
+
+.admin-dragging {
+  opacity: 0.45;
+  transform: scale(0.99);
+}
+
+.admin-loading {
+  animation: admin-card-enter 0.3s ease-out both;
+  text-align: center;
+}
+
 .admin-input {
   width: 100%;
   border: 1px solid rgb(255 255 255 / 0.12);
@@ -49,6 +116,7 @@ body {
   color: #fff;
   padding: 0.75rem 1rem;
   outline: none;
+  transition: border-color 0.18s ease, transform 0.18s ease;
 }
 
 .admin-input::placeholder {
@@ -57,6 +125,7 @@ body {
 
 .admin-input:focus {
   border-color: rgb(255 255 255 / 0.4);
+  transform: translateY(-1px);
 }
 
 .admin-btn,
@@ -67,11 +136,13 @@ body {
   font-size: 0.875rem;
   color: #d4d4d8;
   background: transparent;
+  transition: background-color 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
 }
 
 .admin-btn:hover,
 .admin-tab:hover {
   background: rgb(255 255 255 / 0.05);
+  transform: translateY(-1px);
 }
 
 .admin-btn.danger {
@@ -82,4 +153,21 @@ body {
 .admin-tab.active {
   background: #fff;
   color: #000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-page-enter,
+  .admin-login-card,
+  .admin-card,
+  .admin-modal,
+  .admin-loading {
+    animation: none;
+  }
+
+  .admin-btn,
+  .admin-tab,
+  .admin-input,
+  .admin-login-button {
+    transition: none;
+  }
 }
